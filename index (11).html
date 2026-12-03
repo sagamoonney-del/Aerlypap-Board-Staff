@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#1746a2">
+<title>Aerly PAP | Panel del equipo</title>
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=Public+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fondo:#f1f5fc; --tinta:#0e1d3b; --suave:#4a5a78; --linea:#d0dbef;
+  --panel:#ffffff; --degradado:linear-gradient(160deg,#e6f0ff 0%,#f5f9ff 45%,#d9f1f4 100%); --verde:#1746a2; --aire:#dce7fa; --aviso:#e8742a;
+  --titulo:"Bricolage Grotesque","Trebuchet MS",sans-serif;
+  --texto:"Public Sans","Segoe UI",Arial,sans-serif;
+}
+@media (prefers-color-scheme:dark){
+  :root{--fondo:#0b1530; --tinta:#e8eefc; --suave:#a3b4d8; --linea:#23366a; --panel:#111e40; --degradado:linear-gradient(160deg,#0f2a63 0%,#17428a 50%,#0f5a73 100%); --verde:#7ea6f4; --aire:#1a2b5c; --aviso:#f0955a;}
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+html{background:var(--fondo)}
+body{margin:0;min-height:100vh;background:var(--degradado) fixed;color:var(--tinta);font:400 1rem/1.6 var(--texto)}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--aviso);outline-offset:2px}
+.wrap{max-width:68rem;margin:0 auto;padding:0 1.25rem}
+header.top{border-bottom:1px solid var(--linea)}
+header.top .wrap{display:flex;gap:1rem;justify-content:space-between;align-items:center;padding-top:.9rem;padding-bottom:.9rem;flex-wrap:wrap}
+.marca{font:800 1.3rem var(--titulo);text-decoration:none;letter-spacing:-.01em;display:flex;align-items:center;gap:.6rem}
+.logo{height:2.4rem;width:auto;display:block}
+nav a{margin-left:1.1rem;text-decoration:none;font-weight:500;color:var(--suave)}
+nav a:hover{color:var(--tinta);text-decoration:underline}
+.hero{padding:3.5rem 0 2.5rem}
+.hero h1{font:800 clamp(2.2rem,6vw,4rem)/1.05 var(--titulo);letter-spacing:-.025em;margin:0 0 1rem;max-width:16ch}
+.hero p{max-width:46ch;color:var(--suave);font-size:1.125rem;margin:0}
+h2{font:700 1.5rem var(--titulo);margin:0 0 1rem;letter-spacing:-.01em}
+section{padding:1.75rem 0}
+.enlaces{display:grid;grid-template-columns:repeat(auto-fit,minmax(15rem,1fr));gap:.9rem}
+.enlace{display:block;background:var(--panel);border:1px solid var(--linea);border-radius:.6rem;padding:1.1rem 1.2rem;text-decoration:none}
+.enlace strong{display:block;font:700 1.1rem var(--titulo)}
+.enlace span{color:var(--suave);font-size:.95rem}
+.enlace:hover{border-color:var(--verde)}
+.enlace.faltas{background:linear-gradient(135deg,#1746a2,#2f86d6);border-color:#1746a2;color:#fff}
+.enlace.faltas span{color:#dbe6ff}
+.barra{display:flex;gap:.75rem;flex-wrap:wrap;margin-bottom:1rem}
+.barra input,.barra select{font:inherit;color:inherit;background:var(--panel);border:1px solid var(--linea);border-radius:.5rem;padding:.55rem .75rem}
+.barra input{flex:1 1 14rem}
+.tabla{overflow-x:auto;background:var(--panel);border:1px solid var(--linea);border-radius:.6rem}
+table{border-collapse:collapse;width:100%;min-width:34rem}
+th,td{text-align:left;padding:.7rem 1rem;border-bottom:1px solid var(--linea)}
+th{font-weight:600;color:var(--suave);font-size:.9rem}
+tr:last-child td{border-bottom:0}
+.estado{display:inline-block;padding:.1rem .65rem;border-radius:2rem;font-size:.88rem;font-weight:600;background:var(--aire);color:var(--verde)}
+.estado.pausa{background:#fbe3d2;color:#9a4411}
+.estado.nuevo{background:#e0e6fb;color:#33429a}
+.estado.confirmar{background:#e7e9ee;color:#4f586b}
+@media (prefers-color-scheme:dark){.estado.pausa{background:#4a2b17;color:#f0b48a}.estado.nuevo{background:#262f55;color:#aab7f0}.estado.confirmar{background:#2a3350;color:#b4bdd6}}
+.faltas-n{font-weight:600}
+.faltas-n.alto{color:var(--aviso)}
+.vacio{padding:1.2rem;color:var(--suave)}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(10.5rem,1fr));gap:.9rem}
+.persona{background:var(--panel);border:1px solid var(--linea);border-radius:.6rem;padding:1.1rem;text-align:center}
+.persona.lider{border-color:var(--verde);border-width:2px}
+.foto{width:6.5rem;height:6.5rem;border-radius:50%;margin:0 auto .7rem;background:var(--aire);color:var(--verde);display:grid;place-items:center;font:800 1.8rem var(--titulo);overflow:hidden}
+.foto[data-audio]{cursor:pointer}
+.foto img{width:100%;height:100%;object-fit:cover;display:block}
+.persona strong{display:block;font:700 1rem var(--titulo)}
+.persona span{color:var(--suave);font-size:.9rem}
+.reuniones{display:grid;gap:.7rem}
+.reunion{display:flex;gap:1rem;justify-content:space-between;align-items:center;flex-wrap:wrap;background:var(--panel);border:1px solid var(--linea);border-radius:.6rem;padding:.9rem 1.1rem}
+.reunion strong{display:block}
+.reunion span{color:var(--suave);font-size:.95rem}
+.boton{display:inline-block;background:linear-gradient(135deg,#1746a2,#2f86d6);color:#fff;text-decoration:none;font-weight:600;padding:.55rem 1.1rem;border-radius:.5rem}
+.boton:hover{filter:brightness(1.1)}
+details{background:var(--panel);border:1px solid var(--linea);border-radius:.6rem;margin-bottom:.6rem}
+summary{cursor:pointer;padding:.85rem 1.1rem;font:700 1.05rem var(--titulo)}
+details>div{padding:0 1.1rem 1rem;max-width:60ch}
+details ul{margin:.3rem 0 0;padding-left:1.2rem}
+details p{margin:.3rem 0}
+footer{border-top:1px solid var(--linea);margin-top:2rem;padding:1.5rem 0;color:var(--suave);font-size:.92rem}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="marca" href="#inicio"><img class="logo" src="https://aerlypap.online/images/logo.png" alt="Logo de Aerly PAP"></a>
+    <nav aria-label="Secciones">
+      <a href="#enlaces">Enlaces</a>
+      <a href="#equipo">Equipo</a>
+      <a href="#miembros">Estado</a>
+      <a href="#reuniones">Reuniones</a>
+      <a href="#tareas">Tareas</a>
+      <a href="#reglas">Reglas</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <div class="wrap">
+    <div class="hero">
+      <h1>Hacemos que cada respiración sea más fácil.</h1>
+      <p>Máscaras CPAP accesibles y sostenibles, hechas con PET reciclado e impresión 3D. Este es el panel interno de nuestro equipo.</p>
+    </div>
+
+    <section id="enlaces">
+      <h2>Enlaces del equipo</h2>
+      <div class="enlaces" id="lista-enlaces"></div>
+    </section>
+
+    <section id="equipo">
+      <h2>Nuestro equipo</h2>
+      <div class="cards" id="tarjetas"></div>
+    </section>
+
+    <section id="miembros">
+      <h2>Estado de los miembros</h2>
+      <div class="barra">
+        <input type="search" id="buscar" placeholder="Buscar por nombre" aria-label="Buscar miembro">
+        <select id="filtro" aria-label="Filtrar por estado">
+          <option value="">Todos los estados</option>
+          <option>Activo</option>
+          <option>En pausa</option>
+          <option>Nuevo</option>
+          <option>Por confirmar</option>
+        </select>
+      </div>
+      <div class="tabla">
+        <table>
+          <thead><tr><th>Nombre</th><th>Rol</th><th>Estado</th><th>Faltas</th></tr></thead>
+          <tbody id="cuerpo"></tbody>
+        </table>
+        <div class="vacio" id="vacio" hidden>No hay miembros con ese filtro.</div>
+      </div>
+    </section>
+
+    <section id="reuniones">
+      <h2>Reuniones</h2>
+      <div class="reuniones" id="lista-reuniones"></div>
+    </section>
+
+    <section id="tareas">
+      <h2>Tabla de tareas</h2>
+      <div class="tabla">
+        <table>
+          <thead><tr><th>Tarea</th><th>Proyecto</th><th>Responsable</th><th>Fechas</th><th>Estado</th></tr></thead>
+          <tbody id="cuerpo-tareas"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="reglas">
+      <h2>Reglas del equipo</h2>
+      <p style="color:var(--suave);max-width:60ch;margin-top:0">Política interna de inasistencias. Se aplica por igual a todos, incluida la coordinación y finanzas.</p>
+      <details>
+        <summary>Monto de la sanción</summary>
+        <div><p>Cada inasistencia injustificada genera una sanción de USD 5 o su equivalente en soles. Finanzas comunica antes el monto en moneda nacional.</p>
+        <p>Una misma reunión o actividad solo genera una sanción, sin intereses ni recargos.</p></div>
+      </details>
+      <details>
+        <summary>Qué compromisos cuentan</summary>
+        <div><p>Cuando la asistencia es obligatoria:</p><ul>
+          <li>Reuniones generales y de cada área.</li>
+          <li>Visitas a hospitales, laboratorios, instituciones, proveedores o aliados.</li>
+          <li>Presentaciones, entrevistas, concursos, talleres y capacitaciones.</li>
+          <li>Sesiones de construcción, prueba, investigación o trabajo de campo.</li>
+          <li>Actividades externas donde aceptaste representar a Aerly PAP.</li>
+        </ul>
+        <p>La convocatoria se avisa por el canal oficial con al menos 24 horas de anticipación e indica fecha, hora, lugar o modalidad, y que es obligatoria.</p></div>
+      </details>
+      <details>
+        <summary>Cuándo se aplica la sanción</summary>
+        <div><ul>
+          <li>Confirmas tu asistencia y no vas, ni avisas dentro del plazo.</li>
+          <li>Recibes una convocatoria obligatoria y no respondes, no asistes ni justificas.</li>
+          <li>Faltas por olvido, quedarte dormido o mala administración del tiempo.</li>
+          <li>Organizas un plan social después de aceptar el compromiso.</li>
+          <li>Cancelas con menos de 24 horas por una razón evitable.</li>
+          <li>Faltas por enojo, desacuerdo o conflicto con otra persona.</li>
+          <li>Llegas pasada la mitad de la actividad, o te retiras antes de la mitad, sin razón válida.</li>
+          <li>Aceptas representar a Aerly PAP y no te presentas.</li>
+          <li>Conocías de antes otra obligación y solo avisas después de faltar.</li>
+          <li>No avisas cuando recuperas la comunicación tras un problema de conexión o transporte.</li>
+          <li>Decides no ir porque crees que tu participación no es necesaria.</li>
+        </ul></div>
+      </details>
+      <details>
+        <summary>Cuándo no se aplica</summary>
+        <div><ul>
+          <li>Enfermedad, malestar, crisis de salud mental o cita médica urgente.</li>
+          <li>Emergencia familiar, accidente, violencia o riesgo para tu seguridad.</li>
+          <li>Examen, clase o trabajo que avisaste cuando supiste el horario.</li>
+          <li>Corte de energía, falla de internet, problema grave de transporte o fuerza mayor.</li>
+          <li>Actividad opcional, social o informativa.</li>
+          <li>Permiso aprobado antes, o reemplazo coordinado y aceptado por el equipo.</li>
+          <li>Participaste en más de la mitad de la actividad.</li>
+        </ul>
+        <p>Nadie tiene que revelar diagnósticos ni información privada para justificar una ausencia.</p></div>
+      </details>
+      <details>
+        <summary>Cómo avisar y cómo se evalúa</summary>
+        <div><p>Avisa apenas conozcas el impedimento. Si es previsible, al menos seis horas antes.</p>
+        <ul>
+          <li>Quien lleva el acta registra la ausencia.</li>
+          <li>Coordinación o finanzas te informa en privado.</li>
+          <li>Coordinación revisa el caso y comunica su decisión por escrito, con el hecho, la regla aplicada y el resultado.</li>
+          <li>Finanzas entrega una constancia y registra la fecha.</li>
+        </ul>
+        <p>La sanción nunca es automática.</p></div>
+      </details>
+      <details>
+        <summary>Inasistencias reiteradas y garantías</summary>
+        <div><p>Tres inasistencias injustificadas en 30 días llevan a una revisión del rol, las responsabilidades y la permanencia. Esa revisión no suma otra sanción económica.</p>
+        <p>Todo se aplica con respeto, confidencialidad e igualdad: sin acusaciones públicas, burlas ni presión en el grupo general. Las sanciones no son retroactivas y cualquier cambio a la política debe quedar por escrito.</p></div>
+      </details>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap">© 2026 Aerly PAP · Respiratory care, reimagined.</div>
+</footer>
+
+<script>
+/* ============================================================
+   EDITA SOLO ESTA PARTE. Cambia los textos y los enlaces,
+   guarda el archivo en GitHub y la página se actualiza sola.
+   ============================================================ */
+const CONFIG = {
+  nombreProyecto: "Aerly PAP",
+
+  enlaces: [
+    { titulo: "Formulario de faltas", detalle: "Registra aquí tu falta", url: "https://forms.gle/kbtis3nZcrhEvdrv8", destacado: true },
+    { titulo: "Google Drive", detalle: "Documentos y archivos del equipo", url: "https://drive.google.com/" },
+    { titulo: "Nuestro paper", detalle: "Documento de investigación", url: "https://docs.google.com/document/d/1IhMK4UpckoVm3oOh1JutGj-QxklLyHD1wi8SqM6wT8U/edit?usp=sharing" },
+    { titulo: "Sitio web", detalle: "aerlypap.online", url: "https://aerlypap.online/home" },
+    { titulo: "YouTube", detalle: "Nuestros videos", url: "https://www.youtube.com/@AerlyPap-u8u" },
+    { titulo: "Instagram", detalle: "@aerlypap", url: "https://www.instagram.com/aerlypap/" },
+    { titulo: "LinkedIn", detalle: "Aerly PAP", url: "https://pe.linkedin.com/company/aerly-pap" },
+    { titulo: "Correo del equipo", detalle: "aerlypap@gmail.com", url: "mailto:aerlypap@gmail.com" }
+  ],
+
+  // audio (opcional): ruta de un sonido que suena al tocar la foto, por ejemplo "audio/nombre.mp3".
+  // foto: ruta de la imagen, por ejemplo "fotos/geraldine.jpg". Si la dejas vacía se muestran las iniciales.
+  // estado: "Activo", "En pausa", "Nuevo" o "Por confirmar"
+  miembros: [
+    { nombre: "Geraldine Dávila", rol: "Líder del proyecto", estado: "Activo", faltas: 0, foto: "geraldine.jpg", audio: "geraldine.mp3" },
+    { nombre: "Samady Sanchez", rol: "Miembro del equipo", estado: "Activo", faltas: 0, foto: "" },
+    { nombre: "Wilmer Heredia", rol: "Miembro del equipo", estado: "Activo", faltas: 0, foto: "" },
+    { nombre: "Leonardo De la Cruz", rol: "Miembro del equipo", estado: "Activo", faltas: 0, foto: "" },
+    { nombre: "Cristiano Gonzales", rol: "Miembro del equipo", estado: "Activo", faltas: 0, foto: "" },
+    { nombre: "Alexis Ospino", rol: "Miembro del equipo", estado: "Activo", faltas: 0, foto: "" },
+    { nombre: "Integrantes por confirmar", rol: "Se añadirán más personas", estado: "Por confirmar", faltas: null, foto: "" }
+  ],
+
+  // Reuniones: la sala de Meet es la misma para todas. Cambia fecha y hora cuando las definan.
+  reuniones: [
+    { titulo: "Reunión general del equipo", cuando: "Fecha y hora por definir", url: "https://meet.google.com/wyi-natj-zpb?authuser=0" }
+  ],
+
+  // estado: "Pendiente", "En proceso", "Listo" o "Por confirmar"
+  tareas: [
+    { tarea: "Compra de materiales para la recolección de datos", proyecto: "Artículo científico - revista Springer", responsable: "Gigi, Alexis André", fechas: "10 oct 2026 → 31 oct 2026", estado: "Por confirmar" },
+    { tarea: "Visita a la posta médica", proyecto: "Visitas a hospitales", responsable: "Por asignar", fechas: "10 oct 2026 → 24 oct 2026", estado: "Por confirmar" },
+    { tarea: "Permiso de la posta médica", proyecto: "Visitas a hospitales", responsable: "Samady Adriana Sanchez Pardo", fechas: "10 oct 2026 → 17 oct 2026", estado: "Por confirmar" },
+    { tarea: "Finalizar/mejorar marco teórico y metodología (Samady Cristiano)", proyecto: "Artículo científico - revista Springer", responsable: "Samady Adriana Sanchez Pardo", fechas: "10 oct 2026, 15:00 → 17 oct 2026, 8:00", estado: "Por confirmar" },
+    { tarea: "Mejorar estéticamente la extrusora de filamento", proyecto: "Mejoramiento de la extrusora de filamento", responsable: "Leonardo De la Cruz", fechas: "10 oct 2026 → 31 oct 2026", estado: "Por confirmar" },
+    { tarea: "Colocarle las cintas a la máscara", proyecto: "Mejoramiento de la mascarilla", responsable: "Por asignar", fechas: "Por definir", estado: "Por confirmar" }
+  ]
+};
+/* ============================================================ */
+
+document.title = CONFIG.nombreProyecto + " | Panel del equipo";
+
+const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+
+document.getElementById("lista-enlaces").innerHTML = CONFIG.enlaces.map(e =>
+  `<a class="enlace${e.destacado ? " faltas" : ""}" href="${esc(e.url)}" target="_blank" rel="noopener">
+     <strong>${esc(e.titulo)}</strong><span>${esc(e.detalle)}</span></a>`).join("");
+
+const iniciales = n => n.split(" ").filter(w => w.length > 2).slice(0,2).map(w => w[0]).join("").toUpperCase();
+document.getElementById("tarjetas").innerHTML = CONFIG.miembros.map(m =>
+  `<div class="persona${m.rol === "Líder del proyecto" ? " lider" : ""}">
+     <div class="foto"${m.audio ? ` role="button" tabindex="0" data-audio="${esc(m.audio)}" aria-label="Escuchar a ${esc(m.nombre)}" title="Toca para escuchar"` : ""}>${m.foto ? `<img src="${esc(m.foto)}" alt="Foto de ${esc(m.nombre)}">` : esc(iniciales(m.nombre) || "+")}</div>
+     <strong>${esc(m.nombre)}</strong><span>${esc(m.rol)}</span></div>`).join("");
+
+let sonando = null;
+function reproducir(el){
+  const src = el.dataset.audio;
+  if (sonando){ sonando.pause(); const igual = sonando.dataset.src === src; sonando = null; if (igual) return; }
+  const a = new Audio(src); a.dataset.src = src; sonando = a;
+  a.addEventListener("ended", () => { sonando = null; });
+  a.play().catch(() => { sonando = null; });
+}
+document.querySelectorAll(".foto[data-audio]").forEach(el => {
+  el.addEventListener("click", () => reproducir(el));
+  el.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " "){ e.preventDefault(); reproducir(el); } });
+});
+
+document.getElementById("lista-reuniones").innerHTML = CONFIG.reuniones.map(r =>
+  `<div class="reunion"><div><strong>${esc(r.titulo)}</strong><span>${esc(r.cuando)}</span></div>
+   <a class="boton" href="${esc(r.url)}" target="_blank" rel="noopener">Unirme en Meet</a></div>`).join("");
+
+document.getElementById("cuerpo-tareas").innerHTML = CONFIG.tareas.map(t =>
+  `<tr><td>${esc(t.tarea)}</td><td>${esc(t.proyecto)}</td><td>${esc(t.responsable)}</td><td>${esc(t.fechas)}</td>
+   <td><span class="estado ${claseEstado(t.estado)}">${esc(t.estado)}</span></td></tr>`).join("");
+
+const cuerpo = document.getElementById("cuerpo");
+const vacio = document.getElementById("vacio");
+const buscar = document.getElementById("buscar");
+const filtro = document.getElementById("filtro");
+
+function claseEstado(e){ return ({"En pausa":"pausa","Pendiente":"pausa","Nuevo":"nuevo","En proceso":"nuevo","Por confirmar":"confirmar"})[e] || ""; }
+
+function pintar(){
+  const q = buscar.value.trim().toLowerCase();
+  const f = filtro.value;
+  const filas = CONFIG.miembros.filter(m =>
+    (!q || m.nombre.toLowerCase().includes(q)) && (!f || m.estado === f));
+  cuerpo.innerHTML = filas.map(m =>
+    `<tr><td>${esc(m.nombre)}</td><td>${esc(m.rol)}</td>
+     <td><span class="estado ${claseEstado(m.estado)}">${esc(m.estado)}</span></td>
+     <td class="faltas-n${m.faltas >= 3 ? " alto" : ""}">${m.faltas ?? "—"}</td></tr>`).join("");
+  vacio.hidden = filas.length > 0;
+}
+buscar.addEventListener("input", pintar);
+filtro.addEventListener("change", pintar);
+pintar();
+</script>
+</body>
+</html>

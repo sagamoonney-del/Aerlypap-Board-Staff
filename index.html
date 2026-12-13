@@ -83,7 +83,8 @@ tr:last-child td{border-bottom:0}
 .estado.pausa{background:#fbe3d2;color:#9a4411}
 .estado.nuevo{background:#e0e6fb;color:#33429a}
 .estado.confirmar{background:#e7e9ee;color:#4f586b}
-@media (prefers-color-scheme:dark){.estado.pausa{background:#4a2b17;color:#f0b48a}.estado.nuevo{background:#262f55;color:#aab7f0}.estado.confirmar{background:#2a3350;color:#b4bdd6}}
+.estado.retirado{background:#ececec;color:#5b5b5b;text-decoration:line-through}
+@media (prefers-color-scheme:dark){.estado.pausa{background:#4a2b17;color:#f0b48a}.estado.nuevo{background:#262f55;color:#aab7f0}.estado.confirmar{background:#2a3350;color:#b4bdd6}.estado.retirado{background:#2b2f3a;color:#a9aebb}}
 .privado{font:inherit;font-size:.88rem;font-weight:600;color:var(--suave);background:var(--aire);border:1px dashed var(--linea);border-radius:2rem;padding:.1rem .75rem;cursor:pointer}
 .privado.aviso{color:var(--aviso);border-color:var(--aviso)}
 .vacio{padding:1.2rem;color:var(--suave)}
@@ -185,6 +186,7 @@ footer{border-top:1px solid var(--linea);margin-top:2rem;padding:2rem 0 1.5rem;c
           <option>En pausa</option>
           <option>Nuevo</option>
           <option>Por confirmar</option>
+          <option>Retirado</option>
         </select>
       </div>
       <div class="tabla">
@@ -297,7 +299,7 @@ footer{border-top:1px solid var(--linea);margin-top:2rem;padding:2rem 0 1.5rem;c
     <div><img class="logo" src="https://aerlypap.online/images/logo.png" alt="Logo de AerlyPap"><p>Soluciones respiratorias accesibles, sostenibles y tecnológicas.</p></div>
     <div><strong>CONTACTO</strong><a href="mailto:aerlypap@gmail.com">aerlypap@gmail.com</a></div>
     <div><strong>SÍGUENOS</strong><a href="https://www.instagram.com/aerlypap/" target="_blank" rel="noopener">@aerlypap</a><a href="https://pe.linkedin.com/company/aerly-pap" target="_blank" rel="noopener">AerlyPap</a></div>
-    <p class="copy">© 2026 AerlyPap. All Rights Reserved. · v9</p>
+    <p class="copy">© 2026 AerlyPap. All Rights Reserved. · v10</p>
   </div>
 </footer>
 
@@ -325,14 +327,14 @@ const CONFIG = {
 
   // audio (opcional): ruta de un sonido que suena al tocar la foto, por ejemplo "audio/nombre.mp3".
   // foto: ruta de la imagen, por ejemplo "fotos/geraldine.jpg". Si la dejas vacía se muestran las iniciales.
-  // estado: "Activo", "En pausa", "Nuevo" o "Por confirmar"
+  // estado: "Activo", "En pausa", "Nuevo", "Por confirmar" o "Retirado" (los retirados no salen en "Nuestro equipo")
   miembros: [
     { nombre: "Geraldine Dávila", rol: "Líder del proyecto", estado: "Activo", foto: "geraldine.jpg", audio: "geraldine.mp3" },
     { nombre: "Samady Sanchez", rol: "Miembro del equipo", estado: "Activo", foto: "" },
     { nombre: "Wilmer Heredia", rol: "Miembro del equipo", estado: "Activo", foto: "" },
     { nombre: "Alexis Ospino", rol: "Miembro del equipo", estado: "Activo", foto: "" },
-    { nombre: "Cristiano Gonzales", rol: "Miembro del equipo", estado: "En pausa", foto: "" },
     { nombre: "Leonardo De la Cruz", rol: "Miembro del equipo", estado: "Activo", foto: "" },
+    { nombre: "Cristiano Gonzales", rol: "Exintegrante", estado: "Retirado", foto: "" },
     { nombre: "Integrantes por confirmar", rol: "Se añadirán más personas", estado: "Por confirmar", foto: "" }
   ],
 
@@ -365,7 +367,7 @@ document.getElementById("lista-enlaces").innerHTML = CONFIG.enlaces.map(e =>
      <strong>${esc(e.titulo)}</strong><span>${esc(e.detalle)}</span></a>`).join("");
 
 const iniciales = n => n.split(" ").filter(w => w.length > 2).slice(0,2).map(w => w[0]).join("").toUpperCase();
-document.getElementById("tarjetas").innerHTML = CONFIG.miembros.map(m =>
+document.getElementById("tarjetas").innerHTML = CONFIG.miembros.filter(m => m.estado !== "Retirado").map(m =>
   `<div class="persona${m.rol === "Líder del proyecto" ? " lider" : ""}">
      <div class="foto"${m.audio ? ` role="button" tabindex="0" data-audio="${esc(m.audio)}" aria-label="Escuchar a ${esc(m.nombre)}" title="Toca para escuchar"` : ""}>${m.foto ? `<img src="${esc(m.foto)}" alt="Foto de ${esc(m.nombre)}">` : esc(iniciales(m.nombre) || "+")}</div>
      <strong>${esc(m.nombre)}</strong><span>${esc(m.rol)}</span></div>`).join("");
@@ -423,7 +425,7 @@ const vacio = document.getElementById("vacio");
 const buscar = document.getElementById("buscar");
 const filtro = document.getElementById("filtro");
 
-function claseEstado(e){ return ({"En pausa":"pausa","En espera":"pausa","Pendiente":"pausa","Nuevo":"nuevo","En proceso":"nuevo","En curso":"nuevo","En progreso":"nuevo","No iniciado":"confirmar","Sin empezar":"confirmar","Por confirmar":"confirmar"})[e] || ""; }
+function claseEstado(e){ return ({"En pausa":"pausa","En espera":"pausa","Pendiente":"pausa","Nuevo":"nuevo","En proceso":"nuevo","En curso":"nuevo","En progreso":"nuevo","No iniciado":"confirmar","Sin empezar":"confirmar","Por confirmar":"confirmar","Retirado":"retirado"})[e] || ""; }
 
 function pintar(){
   const q = buscar.value.trim().toLowerCase();
@@ -433,7 +435,7 @@ function pintar(){
   cuerpo.innerHTML = filas.map(m =>
     `<tr><td>${esc(m.nombre)}</td><td>${esc(m.rol)}</td>
      <td><span class="estado ${claseEstado(m.estado)}">${esc(m.estado)}</span></td>
-     <td>${m.estado === "Por confirmar" ? "—" : `<button type="button" class="privado">Privado</button>`}</td></tr>`).join("");
+     <td>${(m.estado === "Por confirmar" || m.estado === "Retirado") ? "—" : `<button type="button" class="privado">Privado</button>`}</td></tr>`).join("");
   vacio.hidden = filas.length > 0;
 }
 cuerpo.addEventListener("click", e => {
